@@ -1,0 +1,20 @@
+# Add under top-level `- insert:` in ~/.dsh/cordis.patch.yml
+# Replace $HOME with your actual absolute home directory path
+# and update `command` if your Node.js binary is elsewhere (check `which node`).
+- insert:
+    - id: dsh-chrome-extension-bridge
+      name: '$HOME/.dsh/plugins/dsh-chrome-extension-bridge/index.mjs'
+      config:
+        port: 18792
+    - id: mac-chrome-ext-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: chrome_ext
+        command: '/usr/local/bin/node'
+        args:
+          - '$HOME/.dsh/plugins/dsh-chrome-extension-bridge/chrome-mcp-server.mjs'
+        env:
+          DSH_CHROME_BRIDGE_URL: 'http://127.0.0.1:18792'
+        toolCallTimeoutMs: 45000
+        toolLoading: eager

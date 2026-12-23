@@ -1,0 +1,41 @@
+{
+  "name": "dsh-chrome-extension-bridge",
+  "version": "2.1.0",
+  "private": false,
+  "type": "module",
+  "description": "DeepSeek in Chrome — Local WebSocket bridge, 40-tool MCP server, route-priority-scale + fallback router, Manifest V3 Chrome Extension with cookies/clipboard/DNR/scripting/webNavigation/alarms/sessions/offscreen and Side Panel UI, and Agent Skill for DeepSeek Harness.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "dsh": ">=0.3.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": "*"
+  },
+  "files": [
+    "index.mjs",
+    "ws-server.mjs",
+    "chrome-mcp-server.mjs",
+    "chrome-native-host.mjs",
+    "cordis.patch.yml",
+    "install.sh",
+    "chrome-extension",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fadhriza/dsh-plugin.git",
+    "directory": "dsh-chrome-extension-bridge"
+  },
+  "scripts": {
+    "check": "node --check index.mjs && node --check ws-server.mjs && node --check chrome-mcp-server.mjs && node --check chrome-native-host.mjs"
+  }
+}

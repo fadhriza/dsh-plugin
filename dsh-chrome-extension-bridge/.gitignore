@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.credentials.yaml
+*.bak
+.env
+.env.*

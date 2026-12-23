@@ -1,0 +1,18 @@
+- insert:
+    - id: dsh-chrome-extension-bridge
+      name: dsh-chrome-extension-bridge
+      config:
+        port: 18792
+    - id: dsh-chrome-ext-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: chrome_ext
+        command: !!js 'process.execPath'
+        args:
+          - ./chrome-mcp-server.mjs
+        cwd: !!js '(()=>{const a=process.argv.slice(2),eq=a.find(x=>x.startsWith("--profile=")),i=a.indexOf("--profile"),n=eq?eq.slice(10):i>=0?a[i+1]:(a.find(x=>!x.startsWith("-"))||"web"),h=(process.env.DSH_HOME||((process.env.HOME||process.env.USERPROFILE)+"/.dsh")).replace(/[\\/]+$/,"");return h+"/profiles/"+n+"/node_modules/dsh-chrome-extension-bridge"})()'
+        env:
+          DSH_CHROME_BRIDGE_URL: http://127.0.0.1:18792
+        toolCallTimeoutMs: 45000
+        toolLoading: eager

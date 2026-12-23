@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek in Chrome",
+  "short_name": "DeepSeek",
+  "version": "2.1.0",
+  "description": "Advanced DeepSeek Harness in Chrome: side panel chat, CDP trusted interaction, route-priority-scale with fallback, scripting DOM tools, cookies/session transfer, clipboard, DNR network rules, webNavigation signals, alarms, offscreen screenshot compression, and native app bridge.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwNt4hHhyRR3UkkFdLT5zHhZSa8zsIVAs/fxLN6FGvUtS6qpzmLM5uV3/+YEfRwUIm9BtZTnAvo8f5e1jnEGhWki8VzIiPC+T7RQE8NdqrEWywsk7j8210XOXvubUNqadqbaQFIRykFLmiPIC+qkIrZ0QNHOpA7/WCosHO/2fldZZozBgDdsEqnr+lpUfWEm2YJfE6LY7zsrgrTEziZyVAFzZesFoDKLmAWZf2WyDMf2zg3Ozjkyfz0XojY/CRAqg6s6GsN6n24bwGny3SEZbls3AvpDIPHklPD/oOC7i9jSHGJB7qHPInm4w9+O3TFg4uS1t2pbmAFuaYbSaOj+zLQIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Buka DeepSeek in Chrome (⌘⇧Y)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Buka atau tutup side panel DeepSeek in Chrome"
+    }
+  },
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "history",
+    "bookmarks",
+    "downloads",
+    "notifications",
+    "nativeMessaging",
+    "sidePanel",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "alarms",
+    "cookies",
+    "clipboardRead",
+    "clipboardWrite",
+    "declarativeNetRequest",
+    "offscreen",
+    "webNavigation",
+    "sessions"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/agent-overlay.js"
+      ],
+      "css": [
+        "content/agent-overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
