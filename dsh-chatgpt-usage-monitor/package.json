@@ -1,0 +1,38 @@
+{
+  "name": "dsh-chatgpt-usage-monitor",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Compact ChatGPT (openai-codex) five-hour and seven-day usage windows with reset countdowns beside Context Used in the DSH composer dock.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fadhriza/dsh-plugin.git",
+    "directory": "dsh-chatgpt-usage-monitor"
+  },
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-0 <1.0.0"
+  },
+  "files": [
+    "index.mjs",
+    "usage-client.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "cordis.patch.example.yml",
+    "install.sh"
+  ]
+}

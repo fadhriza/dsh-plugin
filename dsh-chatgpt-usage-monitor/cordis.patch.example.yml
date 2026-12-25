@@ -1,0 +1,7 @@
+# Add under top-level `- insert:` in ~/.dsh/cordis.patch.yml
+# Replace $HOME with your actual absolute home directory path.
+- insert:
+    - id: dsh-chatgpt-usage-monitor
+      name: '$HOME/.dsh/plugins/dsh-chatgpt-usage-monitor/index.mjs'
+      config:
+        cacheTtlMs: 45000

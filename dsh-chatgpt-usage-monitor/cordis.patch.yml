@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-chatgpt-usage-monitor
+      name: dsh-chatgpt-usage-monitor
+      config:
+        cacheTtlMs: 45000
